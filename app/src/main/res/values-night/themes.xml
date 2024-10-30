@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for night mode. -->
+    <style name="Theme.EcolePlus" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color for dark mode. -->
+        <item name="colorPrimary">@color/white</item>  <!-- Medium Blue -->
+        <item name="colorPrimaryVariant">@color/dark_blue_700</item>  <!-- Darker Blue -->
+        <item name="colorOnPrimary">@color/dark_blue_500</item> <!-- White text on primary -->
+
+        <!-- Secondary brand color for dark mode. -->
+        <item name="colorSecondary">@color/teal_contrast</item> <!-- Teal for contrast -->
+        <item name="colorSecondaryVariant">@color/bright_blue_accent</item> <!-- Light Bright Blue -->
+        <item name="colorOnSecondary">@color/bright_blue_accent</item>  <!-- Black text on secondary -->
+
+        <!-- Background and surface colors for dark mode -->
+
+        <!-- Text colors for dark mode -->
+        <item name="android:textColor">@color/white</item> <!-- Default text color -->
+        <item name="android:textColorPrimary">@color/white</item> <!-- Primary text color -->
+        <item name="android:textColorSecondary">@color/dark_blue_200</item>
+
+        <!-- Status bar color for dark mode -->
+        <item name="android:statusBarColor">@color/dark_blue_700</item> <!-- Darker Blue for status bar -->
+
+        <!-- Customize your theme here. -->
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.EcolePlus" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <!-- Couleurs principales -->
+        <item name="colorPrimary">@color/dark_blue_500</item> <!-- Medium Blue -->
+        <item name="colorPrimaryVariant">@color/dark_blue_700</item> <!-- Darker Blue -->
+        <item name="colorOnPrimary">@color/white</item> <!-- Texte blanc sur le primaire -->
+
+        <item name="colorSecondary">@color/teal_contrast</item> <!-- Teal pour le contraste -->
+        <item name="colorSecondaryVariant">@color/bright_blue_accent</item> <!-- Accents en bleu clair -->
+        <item name="colorOnSecondary">@color/black</item> <!-- Texte noir sur le secondaire -->
+
+        <!-- Couleurs de fond -->
+
+        <!-- Couleurs de texte -->
+        <item name="android:textColor">@color/black</item> <!-- Couleur de texte par défaut -->
+        <item name="android:textColorPrimary">@color/black</item> <!-- Couleur de texte principal -->
+        <item name="android:textColorSecondary">@color/dark_blue_200</item> <!-- Texte secondaire en bleu clair -->
+
+        <!-- Couleur de la barre d'état -->
+        <item name="android:statusBarColor">@color/dark_blue_700</item> <!-- Couleur plus foncée pour la barre d'état -->
+
+        <!-- Personnalisez votre thème ici -->
+    </style>
+</resources>

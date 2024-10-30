@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dark_blue_200">#A1C6FF</color>           <!-- Light Blue -->
+    <color name="dark_blue_500">#4C8CFF</color>           <!-- Medium Blue -->
+    <color name="dark_blue_700">#1A5BB8</color>           <!-- Darker Blue -->
+    <color name="bright_blue_accent">#80CFFF</color>      <!-- Light Bright Blue for accents -->
+    <color name="teal_contrast">#4A8CC1</color>           <!-- Teal for contrast -->
+    <color name="black">#FF000000</color>                 <!-- Keep black unchanged -->
+    <color name="white">#FFFFFFFF</color>                 <!-- Keep white unchanged -->
+</resources>

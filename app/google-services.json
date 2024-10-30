@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1083071275697",
+    "project_id": "ecole-plus-project",
+    "storage_bucket": "ecole-plus-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1083071275697:android:0340edff2d2206a3007890",
+        "android_client_info": {
+          "package_name": "com.project.ecoleplus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2-eDwQx5KFqq7797yWDri_nZrbGogd4o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
