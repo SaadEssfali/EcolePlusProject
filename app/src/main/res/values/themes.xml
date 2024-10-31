@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.EcolePlus" parent="Theme.MaterialComponents.Light.DarkActionBar">
+    <style name="Theme.EcolePlus" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Couleurs principales -->
         <item name="colorPrimary">@color/dark_blue_500</item> <!-- Medium Blue -->
         <item name="colorPrimaryVariant">@color/dark_blue_700</item> <!-- Darker Blue -->

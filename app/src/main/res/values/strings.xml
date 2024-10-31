@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">EcolePlus</string>
     <string name="label">Email</string>
+    <string name="Resetpassword">Reset Password</string>
 </resources>

@@ -24,11 +24,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ActivitymainBinding binding;
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getSupportActionBar().hide();
         binding=ActivitymainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         mAuth = FirebaseAuth.getInstance();
         binding.signInButton.setOnClickListener(this);
+        binding.forget.setOnClickListener(this);
 
 
     }
@@ -61,6 +61,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                         });
             }
 
+            if (view.getId()==R.id.forget){
+
+                Intent intent = new Intent(MainActivity.this, ForgetPasswordActivity.class);
+                startActivity(intent);
+
+            }
 
 
         /*
