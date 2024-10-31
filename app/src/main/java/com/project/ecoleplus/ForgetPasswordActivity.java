@@ -1,5 +1,6 @@
 package com.project.ecoleplus;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -26,6 +27,7 @@ public class ForgetPasswordActivity extends AppCompatActivity implements View.On
         setContentView(binding.getRoot());
         mAuth=FirebaseAuth.getInstance();
         binding.sendlink.setOnClickListener(this);
+        binding.Backbitton.setOnClickListener(this);
 
 
     }
@@ -46,11 +48,18 @@ public class ForgetPasswordActivity extends AppCompatActivity implements View.On
 
     @Override
     public void onClick(View view) {
+        if (view.getId()==R.id.sendlink){
         String email = binding.etEmail.getText().toString().trim();
         if (TextUtils.isEmpty(email)) {
             Toast.makeText(ForgetPasswordActivity.this, "Please enter your email", Toast.LENGTH_SHORT).show();
         } else {
             sendResetEmail(email);
+        }}
+        if (view.getId()==R.id.Backbitton){
+
+            Intent intent = new Intent(ForgetPasswordActivity.this, MainActivity.class);
+            startActivity(intent);
+
         }
     }
 }

@@ -118,6 +118,7 @@
         app:layout_constraintTop_toBottomOf="@+id/sign_in_button"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="10dp"
+        android:fontFamily="@font/lexend_regular"
         ></com.google.android.material.button.MaterialButton>
 
 
