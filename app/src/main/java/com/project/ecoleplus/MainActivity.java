@@ -36,7 +36,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         mAuth = FirebaseAuth.getInstance();
         binding.signInButton.setOnClickListener(this);
         binding.forget.setOnClickListener(this);
-
     }
 
 
@@ -55,6 +54,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                                     // Sign in success, update UI with the signed-in user's information
                                     Log.d(TAG, "signInWithEmail:success");
                                     FirebaseUser user = mAuth.getCurrentUser();
+                                    Intent homeintent=new Intent(MainActivity.this,DashboardActivity.class);
+                                    startActivity(homeintent);
 
                                 } else {
                                     // If sign in fails, display a message to the user.

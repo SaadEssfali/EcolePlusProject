@@ -17,6 +17,8 @@
         <activity
             android:name=".ForgetPasswordActivity"
             android:exported="false" />
+        <activity android:name=".DashboardActivity"></activity>
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
