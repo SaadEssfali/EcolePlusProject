@@ -56,6 +56,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                                     FirebaseUser user = mAuth.getCurrentUser();
                                     Intent homeintent=new Intent(MainActivity.this,DashboardActivity.class);
                                     startActivity(homeintent);
+                                    finish();
 
                                 } else {
                                     // If sign in fails, display a message to the user.

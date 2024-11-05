@@ -18,10 +18,8 @@
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="81dp"
-            android:background="@android:color/holo_blue_light"
-            app:title="@string/name"
-            app:titleTextColor="@color/black" />
+            android:layout_height="58dp"
+            />
         <FrameLayout
             android:id="@+id/Framelayout"
             android:layout_width="match_parent"

@@ -29,7 +29,9 @@
                 android:text="@string/name"
                 android:textSize="25dp"
                 android:textStyle="bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/black"
+                android:fontFamily="@font/lexend_regular"
+                />
 
         </LinearLayout>
 
