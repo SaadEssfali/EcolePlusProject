@@ -23,6 +23,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.project.ecoleplus.databinding.ActivitymainBinding;
 import com.project.ecoleplus.databinding.DashboardActivityBinding;
+import com.project.ecoleplus.services.UserService;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
     private FirebaseAuth mAuth;
@@ -54,9 +55,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                                     // Sign in success, update UI with the signed-in user's information
                                     Log.d(TAG, "signInWithEmail:success");
                                     FirebaseUser user = mAuth.getCurrentUser();
-                                    Intent homeintent=new Intent(MainActivity.this,DashboardActivity.class);
-                                    startActivity(homeintent);
-                                    finish();
+                                    if (user != null) {
+                                        // Fetch user data
+                                        fetchAndPassUserData(user.getUid());
+                                    }
+
 
                                 } else {
                                     // If sign in fails, display a message to the user.
@@ -95,7 +98,26 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 */
 
     }
+    private void fetchAndPassUserData(String uid) {
+        UserService userService = new UserService(new UserService.UserServiceListener() {
+            @Override
+            public void onUserDataFetched(String name, String email, String role) {
+                Intent homeIntent = new Intent(MainActivity.this, DashboardActivity.class);
+                homeIntent.putExtra("name", name);
+                homeIntent.putExtra("email", email);
+                homeIntent.putExtra("role", role);
+                Log.d(TAG,name);
+                startActivity(homeIntent);
+                finish();
+            }
 
+            @Override
+            public void onError(Exception e) {
+                Log.e(TAG, "Error fetching user data", e);
+            }
+        });
+        userService.fetchUserData();
+    }
 
 
 }

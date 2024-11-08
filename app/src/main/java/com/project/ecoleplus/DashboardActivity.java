@@ -1,5 +1,6 @@
 package com.project.ecoleplus;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 
@@ -12,6 +13,7 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 import com.project.ecoleplus.databinding.DashboardActivityBinding;
 
 public class DashboardActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener{
@@ -46,6 +48,11 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
 
 
 
+
+
+
+
+
     }
 
     @Override
@@ -63,7 +70,11 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
             getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Calendar()).commit();
 
         }else if(item.getItemId()==R.id.Log_out){
-            getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Home()).commit();
+            FirebaseAuth.getInstance().signOut();
+            Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); 
+            startActivity(intent);
+            finish();
 
         }
         drawerLayout.closeDrawer(GravityCompat.START);
