@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="Resetpassword">Réinitialiser le mot de passe</string>
+    <string name="signintoaccount">Connectez-vous à votre compte</string>
+
+</resources>

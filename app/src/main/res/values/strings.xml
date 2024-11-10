@@ -1,7 +1,9 @@
 <resources>
-    <string name="app_name">EcolePlus</string>
+    <string name="app_name" translatable="false">EcolePlus</string>
     <string name="label">Email</string>
     <string name="Resetpassword">Reset Password</string>
+
+
 
     <string name="home_titre">accueil</string>
     <string name="account_titre">Compte</string>
@@ -15,4 +17,5 @@
     <string name="Open">Open</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="signintoaccount">Sign Into Your Account</string>
 </resources>
