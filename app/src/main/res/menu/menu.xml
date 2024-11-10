@@ -20,6 +20,10 @@
             android:icon="@drawable/folder"
             android:title="@string/ressources_titre"/>
         <item
+            android:id="@+id/Absences"
+            android:icon="@drawable/absences"
+            android:title="@string/absences"/>
+        <item
             android:id="@+id/Log_out"
             android:icon="@drawable/baseline_logout_24"
             android:title="@string/log_out"/>
