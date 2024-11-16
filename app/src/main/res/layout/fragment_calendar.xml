@@ -77,6 +77,31 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/nextMonth"
             app:layout_constraintTop_toTopOf="parent" />
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            app:layout_constraintTop_toBottomOf="@id/selectedMonth"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <!-- Horizontal ScrollView -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <!-- Horizontal LinearLayout for Days -->
+                <LinearLayout
+                    android:id="@+id/days_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="16dp">
+                    <!-- Individual Day View will be dynamically added -->
+                </LinearLayout>
+            </HorizontalScrollView>
+        </androidx.core.widget.NestedScrollView>
 
 
 
