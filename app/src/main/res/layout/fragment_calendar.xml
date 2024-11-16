@@ -31,6 +31,7 @@
             android:layout_height="40dp"
             android:gravity="center"
             android:text="October"
+            android:fontFamily="@font/gabarito_regular"
             android:textColor="@color/grey"
             android:layout_marginTop="10dp"
             app:layout_constraintStart_toEndOf="@id/backButton"
@@ -45,7 +46,9 @@
             android:text="November"
             android:textColor="?attr/colorPrimary"
             android:textStyle="bold"
+            android:fontFamily="@font/gabarito_bold"
             android:layout_marginTop="10dp"
+            android:textSize="20dp"
             app:layout_constraintStart_toEndOf="@id/previousMonth"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@id/nextMonth"/>
@@ -60,7 +63,8 @@
             android:layout_marginTop="10dp"
             app:layout_constraintStart_toEndOf="@id/selectedMonth"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/forwardButton"/>
+            app:layout_constraintEnd_toStartOf="@id/forwardButton"
+            android:fontFamily="@font/gabarito_regular"/>
 
         <ImageButton
             android:id="@+id/forwardButton"

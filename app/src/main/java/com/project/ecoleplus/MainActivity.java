@@ -47,6 +47,33 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             String password = binding.PasswordTextInputEditText.getText().toString().trim();
 
             if (view.getId() == R.id.sign_in_button) {
+                boolean hasError = false;
+
+                // Check if email is empty
+                if (email.isEmpty()) {
+                    binding.messageTextInputLayout.setError("Email cannot be empty"); // Set error under the TextInputLayout
+                    hasError = true;
+                } else if (!isValidEmail(email)) { // Check if email format is invalid
+                    binding.messageTextInputLayout.setError("Invalid email format");
+                    hasError = true;
+                } else {
+                    binding.messageTextInputLayout.setError(null); // Clear error if valid
+                }
+
+// Check if password is empty
+                if (password.isEmpty()) {
+                    binding.passwordTextInputLayout.setError("Password cannot be empty"); // Set error under the TextInputLayout
+                    hasError = true;
+                } else {
+                    binding.passwordTextInputLayout.setError(null); // Clear error if valid
+                }
+
+// If there's any error, stop further execution
+                if (hasError) {
+                    return;
+                }
+
+
                 mAuth.signInWithEmailAndPassword(email, password)
                         .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
                             @Override
@@ -117,6 +144,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             }
         });
         userService.fetchUserData();
+    }
+
+
+    private boolean isValidEmail(String email) {
+        String emailPattern = "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}";
+        return email.matches(emailPattern);
     }
 
 
