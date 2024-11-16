@@ -57,8 +57,8 @@ public class ForgetPasswordActivity extends AppCompatActivity implements View.On
         }}
         if (view.getId()==R.id.Backbitton){
 
-            Intent intent = new Intent(ForgetPasswordActivity.this, MainActivity.class);
-            startActivity(intent);
+            finish();
+
 
         }
     }
