@@ -1,9 +1,11 @@
 package com.project.ecoleplus;
 
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
 import android.util.TypedValue;
@@ -19,7 +21,6 @@ import com.project.ecoleplus.databinding.FragmentCalendarBinding;
 
 public class Calendar extends Fragment  implements View.OnClickListener {
  FragmentCalendarBinding binding;
-
 
     private final String[] months = {
             "January", "February", "March", "April", "May", "June",
@@ -41,6 +42,7 @@ public class Calendar extends Fragment  implements View.OnClickListener {
         binding.forwardButton.setOnClickListener(this);
 
 
+
     }
 
     @Override
@@ -48,6 +50,7 @@ public class Calendar extends Fragment  implements View.OnClickListener {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return binding.getRoot();
+
     }
 
     private void updateMonthDisplay() {
@@ -98,6 +101,10 @@ public class Calendar extends Fragment  implements View.OnClickListener {
             dayTextView.setText("\n" + day + "\n" + dayOfWeekAbbreviation);
             dayTextView.setPadding(5, 10, 5, 5);
             dayTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            dayTextView.setTextSize(15);
+            Typeface myFont = ResourcesCompat.getFont(getContext(), R.font.lexend_regular);
+            dayTextView.setTypeface(myFont);
+
 
             // Set background drawable using ContextCompat
             dayTextView.setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.day));
