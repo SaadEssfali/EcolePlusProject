@@ -2,12 +2,14 @@ package com.project.ecoleplus;
 
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.nfc.Tag;
 import android.os.Bundle;
 
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +23,8 @@ import com.project.ecoleplus.databinding.FragmentCalendarBinding;
 
 public class Calendar extends Fragment  implements View.OnClickListener {
  FragmentCalendarBinding binding;
+    private static final String TAG = "Fragment";
+
 
     private final String[] months = {
             "January", "February", "March", "April", "May", "June",
@@ -33,13 +37,22 @@ public class Calendar extends Fragment  implements View.OnClickListener {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding=FragmentCalendarBinding.inflate(getLayoutInflater());
+        Bundle args = getArguments();
+        if (args != null) {
+            String name = args.getString("name");
+            String email = args.getString("email");
+            String role = args.getString("role");
 
-        updateMonthDisplay();
+            Log.d(TAG,"my name is "+name);
+        }
+
+            updateMonthDisplay();
 
         binding.backButton.setOnClickListener(this);
 
 
         binding.forwardButton.setOnClickListener(this);
+
 
 
 
