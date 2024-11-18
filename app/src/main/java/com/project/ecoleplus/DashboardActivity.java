@@ -2,6 +2,7 @@ package com.project.ecoleplus;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 
 import androidx.activity.EdgeToEdge;
@@ -11,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
 
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -18,6 +20,7 @@ import com.project.ecoleplus.databinding.DashboardActivityBinding;
 
 public class DashboardActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener{
 
+    private static final String TAG = "";
     DrawerLayout drawerLayout;
     NavigationView navigationView;
     Toolbar toolbar;
@@ -29,6 +32,19 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.dashboard_activity);
+
+
+// Pass the data to the fragment
+
+
+        // Pass the data to the fragment
+
+
+
+
+
+
+
 
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -67,7 +83,20 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
             getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Ressource()).commit();
 
         }else if(item.getItemId()==R.id.Calendar){
-            getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Calendar()).commit();
+            Intent intent = getIntent();
+            String name = intent.getStringExtra("name");
+            String email = intent.getStringExtra("email");
+            String role = intent.getStringExtra("role");
+
+            Bundle bundle = new Bundle();
+            bundle.putString("name", name);
+            bundle.putString("email", email);
+            bundle.putString("role", role);
+            Calendar calendarFragment = new Calendar();
+            calendarFragment.setArguments(bundle);
+
+
+            getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,calendarFragment).commit();
 
         }else if(item.getItemId()==R.id.Log_out){
             FirebaseAuth.getInstance().signOut();
