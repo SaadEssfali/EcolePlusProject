@@ -57,24 +57,28 @@
     </TableRow>
     <TableRow android:background="@drawable/cell_background" android:padding="10dp">
         <TextView
+            android:id="@+id/textLesson"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textStyle="bold"
             android:text="Lesson1" />
         <TextView
+            android:id="@+id/textTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textAlignment="center"
             android:text="8:30  am\n- 9:30 am" />
         <TextView
+            android:id="@+id/textSubject"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textAlignment="center"
             android:text="Cloud computing \n and big data" />
         <TextView
+            android:id="@+id/textRoom"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"

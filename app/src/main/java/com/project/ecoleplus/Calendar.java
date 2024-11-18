@@ -246,23 +246,20 @@ public class Calendar extends Fragment  implements View.OnClickListener {
 
         // Create the first TextView for "Lesson"
         TextView lessonTextView = new TextView(getContext());
-        lessonTextView.setText("Lesson " + i);
+        lessonTextView.setText("Lesson" + i);
         lessonTextView.setTypeface(null, Typeface.BOLD); // Make the text bold
         TableRow.LayoutParams lessonParams = new TableRow.LayoutParams(
                 0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
         lessonTextView.setLayoutParams(lessonParams);
-        lessonTextView.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); // Align text to the start (left)
-        lessonTextView.setGravity(Gravity.CENTER_VERTICAL); // Center vertically
         row.addView(lessonTextView);
 
         // Create the second TextView for start and end time
         TextView timeTextView = new TextView(getContext());
         timeTextView.setText(startTime + "\n - " + endTime);
-        timeTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); // Align the text to the center
         TableRow.LayoutParams timeParams = new TableRow.LayoutParams(
                 0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
         timeTextView.setLayoutParams(timeParams);
-        timeTextView.setGravity(Gravity.CENTER); // Align text to the center
+         // Align text to the center
         row.addView(timeTextView);
 
         // Create the third TextView for subject
@@ -272,17 +269,16 @@ public class Calendar extends Fragment  implements View.OnClickListener {
         TableRow.LayoutParams subjectParams = new TableRow.LayoutParams(
                 0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
         subjectTextView.setLayoutParams(subjectParams);
-        subjectTextView.setGravity(Gravity.CENTER); // Align text to the center
         row.addView(subjectTextView);
 
         // Create the fourth TextView for the room number (you can customize this part as needed)
         TextView roomTextView = new TextView(getContext());
-        roomTextView.setText("895");  // Example room number, you can modify this logic
+        roomTextView.setText(" 895");  // Example room number, you can modify this logic
         roomTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); // Align the text to the center
         TableRow.LayoutParams roomParams = new TableRow.LayoutParams(
                 0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
         roomTextView.setLayoutParams(roomParams);
-        roomTextView.setGravity(Gravity.CENTER); // Align text to the center
+
         row.addView(roomTextView);
 
         // Add the row to the TableLayout
