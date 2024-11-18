@@ -42,6 +42,7 @@ public class UserService {
                                     String name = document.getString("name");
                                     String email = document.getString("email");
                                     String role = document.getString("role");
+
                                     listener.onUserDataFetched(name, email, role);
                                 } else {
                                     Log.d(TAG, "No such document!");

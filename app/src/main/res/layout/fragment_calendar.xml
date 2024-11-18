@@ -105,6 +105,7 @@
             </HorizontalScrollView>
         </androidx.core.widget.NestedScrollView>
         <include
+            android:id="@+id/itemTimetable"
             layout="@layout/item_timetable"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
