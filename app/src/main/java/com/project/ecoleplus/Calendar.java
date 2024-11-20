@@ -11,19 +11,34 @@ import androidx.fragment.app.Fragment;
 
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.project.ecoleplus.databinding.FragmentCalendarBinding;
+import com.project.ecoleplus.services.Schedule;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class Calendar extends Fragment  implements View.OnClickListener {
  FragmentCalendarBinding binding;
     private static final String TAG = "Fragment";
+    private TableLayout tableLayout;
+    private FirebaseFirestore db;
+    private String studentId = "KE1wPcPNQMTJGKXPcXsZi48KALp2";
+    Typeface myFont;
 
 
     private final String[] months = {
@@ -52,16 +67,21 @@ public class Calendar extends Fragment  implements View.OnClickListener {
 
 
         binding.forwardButton.setOnClickListener(this);
+        db = FirebaseFirestore.getInstance();
 
-
+        tableLayout = binding.itemTimetable.tableLayout;
+        loadSchedule();
 
 
     }
+
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
+
         return binding.getRoot();
 
     }
@@ -115,7 +135,7 @@ public class Calendar extends Fragment  implements View.OnClickListener {
             dayTextView.setPadding(5, 10, 5, 5);
             dayTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             dayTextView.setTextSize(15);
-            Typeface myFont = ResourcesCompat.getFont(getContext(), R.font.lexend_regular);
+             myFont = ResourcesCompat.getFont(getContext(), R.font.lexend_regular);
             dayTextView.setTypeface(myFont);
 
 
@@ -167,4 +187,111 @@ public class Calendar extends Fragment  implements View.OnClickListener {
 
         }
     }
+    private void loadSchedule() {
+        DocumentReference studentRef = db.collection("users").document(studentId);
+        studentRef.get().addOnSuccessListener(documentSnapshot -> {
+            if (documentSnapshot.exists()) {
+                // Retrieve the class reference from the student document
+                DocumentReference classRef = documentSnapshot.getDocumentReference("class");
+
+                // Check if the class reference exists
+                if (classRef != null) {
+                    Log.d(TAG, "Class reference found: " + classRef.getPath());
+
+                    // Proceed to retrieve the schedules for this class
+                    CollectionReference schedulesRef = classRef.collection("schedules");
+                    schedulesRef.get().addOnCompleteListener(task -> {
+                        if (task.isSuccessful()) {
+                            int i=1;
+                            for (QueryDocumentSnapshot scheduleDoc : task.getResult()) {
+
+                                String startTime = scheduleDoc.getString("startTime");
+                                String endTime = scheduleDoc.getString("endTime");
+                                String subject = scheduleDoc.getString("subject");
+
+                                addScheduleRow(i, startTime, endTime, subject);
+
+                                i++;
+                            }
+                        } else {
+                            Log.d(TAG, "Error getting schedules: ", task.getException());
+                        }
+                    });
+                } else {
+                    // If class reference is null
+                    Log.d(TAG, "Class reference is null for student: " + studentId);
+                }
+            } else {
+                Log.d(TAG, "Student document does not exist for studentId: " + studentId);
+            }
+        }).addOnFailureListener(e -> Log.d(TAG, "Error getting student class: ", e));
+    }
+
+
+    private void addScheduleRow(int i, String startTime, String endTime, String subject) {
+        Log.d(TAG, "Adding schedule row: " + i + " " + startTime + " " + endTime + " " + subject);
+
+        // Get the screen density
+        float density = getContext().getResources().getDisplayMetrics().density;
+
+        // Convert dp to px
+        int padding = (int) (10 * density);  // 10dp padding
+
+        // Create a new TableRow
+        TableRow row = new TableRow(getContext());
+
+        // Set background to match XML style
+        row.setBackgroundResource(R.drawable.cell_background); // Assuming you have cell_background drawable defined
+        row.setPadding(padding, padding, padding, padding);  // Apply padding in dp
+
+        // Create the first TextView for "Lesson"
+        TextView lessonTextView = new TextView(getContext());
+        lessonTextView.setText("Lesson" + i);
+        lessonTextView.setTypeface(null, Typeface.BOLD); // Make the text bold
+        TableRow.LayoutParams lessonParams = new TableRow.LayoutParams(
+                0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
+        lessonTextView.setLayoutParams(lessonParams);
+        row.addView(lessonTextView);
+
+        // Create the second TextView for start and end time
+        TextView timeTextView = new TextView(getContext());
+        timeTextView.setText(startTime + "\n - " + endTime);
+        TableRow.LayoutParams timeParams = new TableRow.LayoutParams(
+                0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
+        timeTextView.setLayoutParams(timeParams);
+         // Align text to the center
+        row.addView(timeTextView);
+
+        // Create the third TextView for subject
+        TextView subjectTextView = new TextView(getContext());
+        subjectTextView.setText(subject);
+        subjectTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); // Align the text to the center
+        TableRow.LayoutParams subjectParams = new TableRow.LayoutParams(
+                0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
+        subjectTextView.setLayoutParams(subjectParams);
+        row.addView(subjectTextView);
+
+        // Create the fourth TextView for the room number (you can customize this part as needed)
+        TextView roomTextView = new TextView(getContext());
+        roomTextView.setText(" 895");  // Example room number, you can modify this logic
+        roomTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); // Align the text to the center
+        TableRow.LayoutParams roomParams = new TableRow.LayoutParams(
+                0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Using weight to distribute space
+        roomTextView.setLayoutParams(roomParams);
+
+        row.addView(roomTextView);
+
+        // Add the row to the TableLayout
+        tableLayout.addView(row);
+    }
+
+
+
+
+
+
+
+
 }
+
+
