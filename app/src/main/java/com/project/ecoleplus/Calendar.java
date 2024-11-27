@@ -225,6 +225,7 @@ public class Calendar extends Fragment implements View.OnClickListener {
 
         // Clear previous rows first
         clearOldRows();
+        binding.itemTimetable.daysofit.setText(selectedDay);
 
         // Get the Firestore reference for the selected day's schedule
         DocumentReference dayRef = db.collection("schools")

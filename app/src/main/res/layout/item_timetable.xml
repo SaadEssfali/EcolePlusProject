@@ -13,6 +13,7 @@
 
     <TableRow android:background="@drawable/rounded_corners" android:padding="10dp">
         <TextView
+            android:id="@+id/daysofit"
             android:layout_width="wrap_content"
             android:text="Monday"
             android:textStyle="bold"
