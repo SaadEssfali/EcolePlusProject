@@ -133,6 +133,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 homeIntent.putExtra("name", name);
                 homeIntent.putExtra("email", email);
                 homeIntent.putExtra("role", role);
+                homeIntent.putExtra("userID",uid);
                 Log.d(TAG,name);
                 startActivity(homeIntent);
                 finish();

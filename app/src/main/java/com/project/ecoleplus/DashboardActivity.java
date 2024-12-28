@@ -87,11 +87,14 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
             String name = intent.getStringExtra("name");
             String email = intent.getStringExtra("email");
             String role = intent.getStringExtra("role");
+            String userID=intent.getStringExtra("userID");
 
             Bundle bundle = new Bundle();
             bundle.putString("name", name);
             bundle.putString("email", email);
             bundle.putString("role", role);
+            bundle.putString("userID",userID);
+
             Calendar calendarFragment = new Calendar();
             calendarFragment.setArguments(bundle);
 

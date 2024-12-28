@@ -22,6 +22,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.project.ecoleplus.databinding.FragmentCalendarBinding;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class Calendar extends Fragment implements View.OnClickListener {
@@ -30,7 +31,7 @@ public class Calendar extends Fragment implements View.OnClickListener {
     private static final String TAG = "Fragment";
     private TableLayout tableLayout;
     private FirebaseFirestore db;
-    private String studentId = "KE1wPcPNQMTJGKXPcXsZi48KALp2";
+    private String studentId ;
     private Typeface myFont;
 
     private final String[] months = {
@@ -38,7 +39,8 @@ public class Calendar extends Fragment implements View.OnClickListener {
             "July", "August", "September", "October", "November", "December"
     };
 
-    private int currentMonthIndex = 10; // Index for November
+    private int currentMonthIndex = java.util.Calendar.getInstance().get(java.util.Calendar.MONTH);
+
     private TextView previousSelectedDay = null;
     private DocumentReference schoolRef;
     private DocumentReference classRef;
@@ -52,6 +54,7 @@ public class Calendar extends Fragment implements View.OnClickListener {
             String name = args.getString("name");
             String email = args.getString("email");
             String role = args.getString("role");
+            studentId=args.getString("userID");
 
             Log.d(TAG, "my name is " + name);
         }
@@ -89,6 +92,9 @@ public class Calendar extends Fragment implements View.OnClickListener {
         binding.daysContainer.removeAllViews();
 
         int year = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
+
+
+
         int daysInMonth = getDaysInMonth(currentMonthIndex, year);
 
         // Days of the week full names and abbreviations
@@ -207,8 +213,11 @@ public class Calendar extends Fragment implements View.OnClickListener {
                     Log.d(TAG, "Class reference found: " + classRef.getPath());
                     Log.d(TAG, "School reference found: " + schoolRef.getPath());
 
+
+                    String dayName = java.util.Calendar.getInstance().getDisplayName(java.util.Calendar.DAY_OF_WEEK, java.util.Calendar.LONG, Locale.getDefault());
+
                     // Proceed to retrieve the schedule for this class
-                    loadScheduleForDay("Monday", schoolRef.getId(), classRef.getId());
+                    loadScheduleForDay(dayName, schoolRef.getId(), classRef.getId());
                 } else {
                     Log.d(TAG, "Class or school reference is null for student: " + studentId);
                 }
@@ -263,7 +272,7 @@ public class Calendar extends Fragment implements View.OnClickListener {
                         Log.d(TAG, "Schedule for " + selectedDay + " - " + lessonName + ": " + startTime + " - " + endTime + " | " + subject);
 
                         // Add the row to the schedule table
-                        addScheduleRow(lessonName, startTime, endTime, subject);
+                        addScheduleRow(lessonName, startTime, endTime, subject,room);
 
                         lessonCount++;
                     }
@@ -287,7 +296,7 @@ public class Calendar extends Fragment implements View.OnClickListener {
         }
     }
 
-    private void addScheduleRow(String lesson, String startTime, String endTime, String subject) {
+    private void addScheduleRow(String lesson, String startTime, String endTime, String subject,String room) {
         Log.d(TAG, "Adding schedule row: " + lesson + " " + startTime + " " + endTime + " " + subject);
 
         // Create a new TableRow to hold the row content
@@ -327,7 +336,7 @@ public class Calendar extends Fragment implements View.OnClickListener {
 
         // Create and set TextView for the room (Example: room number)
         TextView roomTextView = new TextView(getContext());
-        roomTextView.setText("N/A");  // Use the room number from Firestore
+        roomTextView.setText(room);  // Use the room number from Firestore
         roomTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER); // Center the text
         TableRow.LayoutParams roomParams = new TableRow.LayoutParams(
                 0, TableRow.LayoutParams.WRAP_CONTENT, 1f); // Same weight for uniform distribution
