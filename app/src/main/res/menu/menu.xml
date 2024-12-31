@@ -9,11 +9,11 @@
             android:title="@string/home_titre"/>
         <item
             android:id="@+id/Account"
-            android:icon="@drawable/account"
+            android:icon="@drawable/profile_circle"
             android:title="@string/account_titre"/>
         <item
             android:id="@+id/Calendar"
-            android:icon="@drawable/calendar"
+            android:icon="@drawable/calendar_edit"
             android:title="@string/calendar_titre"/>
         <item
             android:id="@+id/Ressources"
@@ -21,7 +21,7 @@
             android:title="@string/ressources_titre"/>
         <item
             android:id="@+id/Absences"
-            android:icon="@drawable/absences"
+            android:icon="@drawable/calendar_remove"
             android:title="@string/absences"/>
         <item
             android:id="@+id/Log_out"

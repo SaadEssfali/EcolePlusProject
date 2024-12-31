@@ -105,6 +105,11 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
             startActivity(intent);
             finish();
 
+        } else if (item.getItemId() == R.id.Absences) {
+            getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Absence()).commit();
+
+
+
         }
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;
