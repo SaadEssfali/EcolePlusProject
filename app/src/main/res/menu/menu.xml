@@ -16,9 +16,9 @@
             android:icon="@drawable/calendar_edit"
             android:title="@string/calendar_titre"/>
         <item
-            android:id="@+id/Ressources"
+            android:id="@+id/notes"
             android:icon="@drawable/folder"
-            android:title="@string/ressources_titre"/>
+            android:title="@string/notes_titre"/>
         <item
             android:id="@+id/Absences"
             android:icon="@drawable/calendar_remove"

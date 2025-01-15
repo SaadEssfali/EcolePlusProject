@@ -79,7 +79,7 @@ public class DashboardActivity extends AppCompatActivity implements NavigationVi
         }else if(item.getItemId()==R.id.Account) {
             getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Account()).commit();
 
-        }else if(item.getItemId()==R.id.Ressources){
+        }else if(item.getItemId()==R.id.notes){
             getSupportFragmentManager().beginTransaction().replace(R.id.Framelayout,new Ressource()).commit();
 
         }else if(item.getItemId()==R.id.Calendar){
