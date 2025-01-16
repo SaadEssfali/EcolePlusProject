@@ -7,6 +7,36 @@
     android:orientation="vertical"
     tools:context=".Absence"
     android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tv_title_absences"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Liste des Absences"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:paddingBottom="16dp" />
+
+    <!-- Table for Absences -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/absence_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        />
+
+
+    <TextView
+        android:id="@+id/tv_absences_recapitulatif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Recapitulatif des absences "
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:paddingBottom="16dp" />
+
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -41,12 +71,7 @@
     </com.google.android.material.card.MaterialCardView>
 
 
-    <CalendarView
-        android:id="@+id/Calendar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        />
+
 
 
 
