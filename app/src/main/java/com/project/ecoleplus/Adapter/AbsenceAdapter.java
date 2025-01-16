@@ -1,11 +1,14 @@
 package com.project.ecoleplus.Adapter;
 
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.project.ecoleplus.R;
 import com.project.ecoleplus.databinding.ItemAbsenceBinding;
 import com.project.ecoleplus.services.AbsenceModel;
 
@@ -33,8 +36,15 @@ public class AbsenceAdapter extends RecyclerView.Adapter<AbsenceAdapter.AbsenceV
         AbsenceModel absence = absences.get(position);
         holder.binding.absenceDate.setText(absence.getDate());
         holder.binding.absenceMatiere.setText(absence.getMatiere());
-        holder.binding.absenceJustifie.setText(absence.isJustifie() ? "Oui" : "Non");
-    }
+        holder.binding.absenceJustifie.setText(absence.isJustifie() ? "Justifiée" : "Injustifié");
+        holder.binding.absenceJustifie.setChipBackgroundColor(
+                ColorStateList.valueOf(
+                        ContextCompat.getColor(
+                                holder.itemView.getContext(),
+                                absence.isJustifie() ? R.color.green : R.color.red
+                        )
+                )
+        );    }
 
     @Override
     public int getItemCount() {

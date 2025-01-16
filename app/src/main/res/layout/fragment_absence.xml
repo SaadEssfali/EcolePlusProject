@@ -1,81 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    tools:context=".Absence"
-    android:padding="16dp">
+    android:background="#F8F9FE"
+    tools:context=".Absence">
 
-    <TextView
-        android:id="@+id/tv_title_absences"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Liste des Absences"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_gravity="center_horizontal"
-        android:paddingBottom="16dp" />
-
-    <!-- Table for Absences -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/absence_recycler_view"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        />
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
 
+        <com.google.android.material.appbar.MaterialToolbar
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#F8F9FE"
+            android:elevation="0dp">
 
-    <TextView
-        android:id="@+id/tv_absences_recapitulatif"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Recapitulatif des absences "
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_gravity="center_horizontal"
-        android:paddingBottom="16dp" />
+            <TextView
+                android:id="@+id/tv_title_absences"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mes absences"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#1A1C1E"/>
 
-    <com.google.android.material.card.MaterialCardView
+        </com.google.android.material.appbar.MaterialToolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="6dp">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
-                <TextView
-                    android:id="@+id/total_absences"
-                    android:layout_width="match_parent"
+
+            <!-- Statistics Cards -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="24dp">
+
+                <!-- Total Absences Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Nombre total d'absence : "
-                    android:textSize="18sp"
-                    android:layout_marginBottom="8dp"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                    />
-    
-                <TextView
-                    android:id="@+id/absence_justifie"
-                    android:layout_width="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    android:backgroundTint="#2B3A67">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Total absences"
+                            android:textSize="16sp"
+                            android:textColor="#E6FFFFFF"
+                            android:layout_marginBottom="8dp"/>
+
+                        <TextView
+                            android:id="@+id/total_absences"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="12"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Justified Absences Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Nombre d'absences justifies : "
-                    android:textSize="18sp"
-                    android:layout_marginBottom="16dp"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                    />
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    android:backgroundTint="#14574E">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Justifiées"
+                            android:textSize="16sp"
+                            android:textColor="#E6FFFFFF"
+                            android:layout_marginBottom="8dp"/>
+
+                        <TextView
+                            android:id="@+id/absence_justifie"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="8"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Liste heading -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Historique"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1A1C1E"
+                android:layout_marginBottom="16dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/absence_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:paddingBottom="16dp"/>
+
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-
-
-
-
-
-
-
-
-</LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

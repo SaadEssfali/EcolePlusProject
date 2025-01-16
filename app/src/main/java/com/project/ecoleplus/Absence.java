@@ -120,8 +120,8 @@ public class Absence extends Fragment {
                 }
 
                 // Mise à jour des TextViews après traitement
-                totalAbsences.setText("Nombre total d'absences : " + totalAbsenceCount);
-                justifiedAbsences.setText("Nombre d'absences justifiées : " + justifiedAbsenceCount);
+                totalAbsences.setText(""+totalAbsenceCount);
+                justifiedAbsences.setText(""+justifiedAbsenceCount+"");
 
                 // Mettre à jour RecyclerView
                 absenceAdapter.notifyDataSetChanged();
