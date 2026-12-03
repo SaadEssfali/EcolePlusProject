@@ -30,6 +30,7 @@ android {
     buildFeatures {
         viewBinding  true  // Enable View Binding
     }
+
 }
 
 dependencies {
@@ -42,6 +43,10 @@ dependencies {
     implementation 'com.google.firebase:firebase-firestore'
     implementation libs.activity
     implementation libs.constraintlayout
+    implementation 'androidx.core:core:1.6.0'
+
+
+
 
 
 

@@ -1,13 +1,15 @@
 <resources>
-    <string name="app_name">EcolePlus</string>
+    <string name="app_name" translatable="false">EcolePlus</string>
     <string name="label">Email</string>
     <string name="Resetpassword">Reset Password</string>
+
 
     <string name="home_titre">accueil</string>
     <string name="account_titre">Compte</string>
     <string name="calendar_titre">emploi du temps</string>
-    <string name="ressources_titre">ressources</string>
+    <string name="notes_titre">notes</string>
     <string name="log_out">Log out</string>
+    <string name="absences">Absences </string>
     <string name="name">EcolePlus</string>
     <string name="suivi">Suivie_pedagogique</string>
 
@@ -15,4 +17,5 @@
     <string name="Open">Open</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="signintoaccount">Sign Into Your Account</string>
 </resources>
